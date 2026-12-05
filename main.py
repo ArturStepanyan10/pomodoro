@@ -1,9 +1,13 @@
 
 from fastapi import FastAPI
 from handlers import routers
+from lifespan import lifespan
 
 
-app = FastAPI()
+app = FastAPI(
+    title="Pomodoro API",
+    lifespan=lifespan,
+)
 
 
 for router in routers:
